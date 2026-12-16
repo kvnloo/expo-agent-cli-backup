@@ -88,7 +88,7 @@ export function generateAgentsMdBlock({ projectName, packageSkills }: AgentsMdCo
     '',
     '## Devices',
     '',
-    `Run \`${PROGRAM_PREFIX} dev\` before \`navigate\`, \`runtime:reload\` or \`runtime:stop\`, or they refuse with \`NO_BOUND_DEVICE\` and name the command. Never boot, shut down or delete a simulator named \`agent-cli …\` yourself, and never kill an emulator instance started with \`-read-only\`; it may be bound to another worktree.`,
+    `Run \`${PROGRAM_PREFIX} dev\` before \`navigate\`, \`runtime:reload\` or \`runtime:stop\`, or they refuse with \`NO_BOUND_DEVICE\` and name the command. Never boot, shut down or delete a simulator named \`agent-cli …\` yourself, and never kill an emulator instance started with \`-read-only\`; it may be bound to another worktree. The one exception: you can run an \`xcrun simctl delete <udid>\` command that \`${PROGRAM_PREFIX} dev:stop --release\` prints, because no worktree uses that simulator.`,
     '',
     '## Expo skills',
     '',
