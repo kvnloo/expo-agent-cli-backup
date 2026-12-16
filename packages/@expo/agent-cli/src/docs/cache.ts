@@ -26,6 +26,8 @@ const READ_CONCURRENCY = 32;
 export interface ManifestBundle {
   sha256: string;
   pages: number;
+  /** Shared only: the SDK its pages' note names. */
+  latest?: VersionBundleName;
 }
 
 /**
@@ -75,7 +77,11 @@ export async function readManifestAsync(dir: string): Promise<DocsManifest | nul
       typeof entry?.sha256 === 'string' &&
       typeof entry?.pages === 'number'
     ) {
-      bundles[name] = { sha256: entry.sha256, pages: entry.pages };
+      bundles[name] = {
+        sha256: entry.sha256,
+        pages: entry.pages,
+        ...(isVersionBundleName(entry.latest) && { latest: entry.latest }),
+      };
     }
   }
   const available = Array.isArray(raw.available)

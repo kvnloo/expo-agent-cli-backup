@@ -157,7 +157,7 @@ describe(readManifestAsync, () => {
       baseUrl: 'https://x',
       latest: 'v57.0.0' as const,
       syncedAt: '2026-09-30T00:00:00.000Z',
-      bundles: { shared: { sha256: 'a', pages: 3 } },
+      bundles: { shared: { sha256: 'a', pages: 3, latest: 'v57.0.0' as const } },
     };
     await writeManifestAsync(dir, manifest);
     expect(await readManifestAsync(dir)).toEqual(manifest);
